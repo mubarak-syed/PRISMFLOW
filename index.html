@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISMFLOW — Light &amp; Logic Puzzle Game</title>
+  <meta name="description" content="Guide neon light beams through prisms and mirrors in PRISMFLOW. A relaxing, offline logic puzzle game for Android." />
+  <style>
+    :root {
+      --bg: #070814;
+      --surface: #11152c;
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --accent: #00f0ff;
+      --accent-2: #ff2a85;
+      --accent-3: #8b5cf6;
+      --text: #eef1ff;
+      --muted: #98a2c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(255, 42, 133, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-left: 20px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #00f0ff, #a78bfa, #ff2a85);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 34px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      color: #050711;
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--surface-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      padding: 24px 0 72px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-icon {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 24px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      header, .footer-inner {
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav a, .footer-links a {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">PRISMFLOW</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Available on Android</div>
+      <h1>Bend the Light.<br /><span class="gradient-text">Solve the Flow.</span></h1>
+      <p>
+        Rotate prisms, align mirrors, and connect glowing energy beams across handcrafted levels.
+        A sleek, relaxing logic puzzle experience you can play anywhere—even offline.
+      </p>
+      <div class="cta-group">
+        <!-- Replace # with your actual Google Play Store URL -->
+        <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Get it on Google Play</a>
+        <a href="privacy.html" class="btn btn-secondary">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <article class="card">
+        <div class="card-icon">✨</div>
+        <h3>Minimal Neon Visuals</h3>
+        <p>Crisp dark aesthetics with vibrant light refraction designed to look sharp on any screen.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Pure Logic Puzzles</h3>
+        <p>No timers or frantic tapping. Take your time rotating mirrors and planning the perfect beam path.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📶</div>
+        <h3>Play Offline Anytime</h3>
+        <p>No internet connection required to enjoy the core puzzle experience on the go.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> PRISMFLOW. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
